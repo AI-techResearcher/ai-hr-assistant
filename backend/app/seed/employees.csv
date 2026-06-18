@@ -1,0 +1,22 @@
+employee_code,full_name,email,position,department,rank,gender,birth_date,hire_date,regularization_date,employment_status,basic_pay,supervisor_code,role
+1001,Maria Santos,maria.santos@nexora.ph,Chief Executive Officer,Executive,Executive,F,1975-04-12,2010-01-04,2010-07-04,Permanent,120000,,manager
+2001,Grace Lim,grace.lim@nexora.ph,HR Manager,Human Resources,Manager,F,1983-09-21,2015-03-02,2015-09-02,Permanent,45000,1001,hr_admin
+1005677,Jinky Francisco,jinky.francisco@nexora.ph,Recruitment Supervisor,Human Resources,Supervisor,F,1990-06-15,2021-10-15,2022-04-15,Permanent,28000,2001,hr_admin
+1005675,Mark Delos Santos,mark.delossantos@nexora.ph,HR Assistant,Human Resources,Rank and File,M,1998-11-03,2023-01-01,,Probation,15000,2001,employee
+2002,Paolo Reyes,paolo.reyes@nexora.ph,HR Generalist,Human Resources,Rank and File,M,1994-02-18,2019-05-06,2019-11-06,Permanent,22000,2001,employee
+1005678,Richard Santos,richard.santos@nexora.ph,Accounts Receivable Head,Finance,Manager,M,1980-03-16,2016-03-16,2016-09-16,Permanent,50000,1001,manager
+1005674,Joseph Peña,joseph.pena@nexora.ph,Accounts Receivable Supervisor,Finance,Supervisor,M,1985-02-16,2013-02-16,2013-08-16,Permanent,30000,1005678,manager
+1005676,Alexander Verdad,alexander.verdad@nexora.ph,Accounts Receivable Assistant,Finance,Rank and File,M,1992-07-22,2017-11-01,2018-05-01,Permanent,18000,1005674,employee
+3001,Karen Cruz,karen.cruz@nexora.ph,Payroll Officer,Finance,Rank and File,F,1991-12-05,2018-08-13,2019-02-13,Permanent,26000,1005678,employee
+3002,Daniel Tan,daniel.tan@nexora.ph,Accountant,Finance,Rank and File,M,1989-10-30,2017-02-20,2017-08-20,Permanent,30000,1005678,employee
+4001,Miguel Torres,miguel.torres@nexora.ph,Engineering Manager,Engineering,Manager,M,1984-01-09,2014-06-02,2014-12-02,Permanent,80000,1001,manager
+4002,Sofia Ramos,sofia.ramos@nexora.ph,Senior Software Engineer,Engineering,Rank and File,F,1990-08-14,2018-03-05,2018-09-05,Permanent,60000,4001,employee
+4003,James Aquino,james.aquino@nexora.ph,Software Engineer,Engineering,Rank and File,M,1996-05-27,2024-02-01,,Probation,40000,4001,employee
+4004,Andrea Villanueva,andrea.villanueva@nexora.ph,QA Engineer,Engineering,Rank and File,F,1995-03-19,2021-09-13,2022-03-13,Permanent,38000,4001,employee
+5001,Robert Lim,robert.lim@nexora.ph,Sales Manager,Sales,Manager,M,1982-07-07,2015-10-19,2016-04-19,Permanent,70000,1001,manager
+5002,Patricia Gomez,patricia.gomez@nexora.ph,Account Executive,Sales,Rank and File,F,1993-04-25,2019-07-08,2020-01-08,Permanent,32000,5001,employee
+5003,Kevin Diaz,kevin.diaz@nexora.ph,Sales Associate,Sales,Rank and File,M,1997-09-12,2024-03-04,,Probation,24000,5001,employee
+6001,Elena Castro,elena.castro@nexora.ph,Operations Manager,Operations,Manager,F,1981-11-29,2013-08-05,2014-02-05,Permanent,68000,1001,manager
+6002,Mark Rivera,mark.rivera@nexora.ph,Operations Associate,Operations,Rank and File,M,1994-06-08,2020-01-20,2020-07-20,Permanent,25000,6001,employee
+7001,Liza Mendoza,liza.mendoza@nexora.ph,Marketing Lead,Marketing,Manager,F,1988-02-14,2017-05-15,2017-11-15,Permanent,55000,1001,manager
+7002,Carlo Bautista,carlo.bautista@nexora.ph,Content Specialist,Marketing,Rank and File,M,1996-12-01,2022-04-11,2022-10-11,Permanent,28000,7001,employee

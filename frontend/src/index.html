@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autonomous HR Assistant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ================= LOGIN ================= -->
+  <div id="login-view" class="login-wrap">
+    <div class="login-card">
+      <div class="brand-badge">🤖 HR Assistant</div>
+      <h1>Welcome back</h1>
+      <p class="sub">Sign in to your employee self-service portal.</p>
+      <form id="login-form">
+        <label for="email">Work email</label>
+        <input id="email" type="email" autocomplete="username" placeholder="you@nexora.ph" required />
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+        <button class="full" type="submit" id="login-btn">Sign in</button>
+        <div id="login-error" class="error-text hidden"></div>
+      </form>
+      <div class="demo-hint">
+        <strong>Demo logins</strong> (password <code>Welcome123!</code>):<br />
+        Employee — <code>alexander.verdad@nexora.ph</code><br />
+        HR admin — <code>grace.lim@nexora.ph</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= APP ================= -->
+  <div id="app-view" class="app hidden">
+    <aside class="sidebar">
+      <div class="logo">🤖 HR Assistant</div>
+      <div class="nav-item active" data-page="chat"><span class="ico">💬</span> Ask HR</div>
+      <div class="nav-item" data-page="leave"><span class="ico">🌴</span> Leave</div>
+      <div class="nav-item" data-page="payslip"><span class="ico">💵</span> Payslip</div>
+      <div class="nav-item" data-page="finance"><span class="ico">🧾</span> Finance</div>
+      <div class="nav-item hidden" data-page="approvals" id="nav-approvals"><span class="ico">✅</span> Approvals</div>
+      <div class="nav-item hidden" data-page="admin" id="nav-admin"><span class="ico">📊</span> HR Dashboard</div>
+      <div class="spacer"></div>
+      <div class="user-box">
+        <div class="name" id="user-name">—</div>
+        <div class="role" id="user-role">—</div>
+        <button class="ghost" id="logout-btn" style="margin-top:.6rem;padding-left:0;">Sign out →</button>
+      </div>
+    </aside>
+
+    <main class="content" id="content"><!-- pages injected here --></main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

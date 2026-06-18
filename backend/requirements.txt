@@ -1,0 +1,30 @@
+# ---- Web framework ----
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# ---- Data / ORM ----
+SQLAlchemy==2.0.36
+psycopg2-binary==2.9.10
+pydantic==2.10.4
+pydantic-settings==2.7.1
+python-dateutil==2.9.0.post0
+
+# ---- Auth ----
+PyJWT==2.10.1
+bcrypt==4.2.1
+
+# ---- Documents ----
+fpdf2==2.8.2
+
+# ---- LLM / agents (imported lazily; required for the chat assistant) ----
+langchain==0.3.14
+langchain-core==0.3.29
+langchain-community==0.3.14
+langchain-openai==0.2.14
+langchain-ollama==0.2.2
+langchain-huggingface==0.1.2
+
+# ---- Retrieval / embeddings (local, offline) ----
+faiss-cpu==1.9.0.post1
+sentence-transformers==3.3.1

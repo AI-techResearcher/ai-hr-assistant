@@ -1,0 +1,76 @@
+# =========================================================================
+#  Autonomous HR Assistant — full in-house stack
+#  Everything runs on the organization's own server. No data leaves the host.
+#
+#  Quick start:
+#     cp .env.example .env
+#     docker compose up -d --build           # API mode (set LLM_PROVIDER=openai)
+#     docker compose --profile local-llm up -d --build   # + local Ollama LLM
+# =========================================================================
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: hr_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-hr_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hr_secret_password}
+      POSTGRES_DB: ${POSTGRES_DB:-hr_assistant}
+    volumes:
+      - hr_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-hr_admin} -d ${POSTGRES_DB:-hr_assistant}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [hr_net]
+
+  backend:
+    build: ./backend
+    container_name: hr_backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      # Persist the embeddings index and generated payslips on the host.
+      - hr_index:/app/faiss_index
+      - hr_payslips:/app/generated
+    expose:
+      - "8000"
+    networks: [hr_net]
+
+  frontend:
+    build: ./frontend
+    container_name: hr_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    networks: [hr_net]
+
+  # Optional fully-local LLM. Enable with:  docker compose --profile local-llm up -d
+  ollama:
+    image: ollama/ollama:latest
+    container_name: hr_ollama
+    restart: unless-stopped
+    profiles: ["local-llm"]
+    volumes:
+      - hr_ollama:/root/.ollama
+    expose:
+      - "11434"
+    networks: [hr_net]
+
+volumes:
+  hr_db_data:
+  hr_index:
+  hr_payslips:
+  hr_ollama:
+
+networks:
+  hr_net:
+    driver: bridge
