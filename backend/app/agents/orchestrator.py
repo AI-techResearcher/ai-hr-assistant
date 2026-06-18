@@ -48,6 +48,11 @@ Thought:{agent_scratchpad}"""
 
 def answer_query(db: Session, user: Employee, query: str) -> str:
     """Run one turn of the agent and return the final natural-language answer."""
+    result = _build_executor(db, user).invoke({"input": query})
+    return result.get("output", "I'm sorry, I couldn't produce an answer.")
+
+
+def _build_executor(db: Session, user: Employee):
     from langchain.agents import AgentExecutor, create_react_agent
     from langchain_core.prompts import PromptTemplate
 
@@ -60,10 +65,8 @@ def answer_query(db: Session, user: Employee, query: str) -> str:
         user_code=user.employee_code,
         user_role=user.role.value,
     )
-
-    llm = get_llm()
-    agent = create_react_agent(llm, tools, prompt)
-    executor = AgentExecutor(
+    agent = create_react_agent(get_llm(), tools, prompt)
+    return AgentExecutor(
         agent=agent,
         tools=tools,
         verbose=False,
@@ -71,5 +74,21 @@ def answer_query(db: Session, user: Employee, query: str) -> str:
         max_iterations=6,
         return_intermediate_steps=False,
     )
-    result = executor.invoke({"input": query})
-    return result.get("output", "I'm sorry, I couldn't produce an answer.")
+
+
+def stream_answer(db: Session, user: Employee, query: str):
+    """Yield the agent's final answer incrementally (word chunks) for SSE.
+
+    The agent reasons through tools internally; once it produces its final
+    answer we stream that text so the UI can render it progressively.
+    """
+    executor = _build_executor(db, user)
+    emitted_any = False
+    for chunk in executor.stream({"input": query}):
+        output = chunk.get("output")
+        if output:
+            emitted_any = True
+            for token in output.split(" "):
+                yield token + " "
+    if not emitted_any:
+        yield "I'm sorry, I couldn't produce an answer."

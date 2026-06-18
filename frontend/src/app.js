@@ -86,11 +86,41 @@ pages.chat.mount = () => {
   const send = async () => {
     const msg = input.value.trim(); if (!msg) return;
     add(msg, "user"); input.value = "";
-    const typing = add("Assistant is thinking…", "bot typing");
+    const bubble = add("▍", "bot");
+    let text = "";
     try {
-      const res = await api("/chat", { method: "POST", body: { message: msg, session_id: state.sessionId } });
-      state.sessionId = res.session_id; typing.remove(); add(res.answer, "bot");
-    } catch (e) { typing.remove(); add("⚠️ " + e.message, "bot"); }
+      // Stream the answer via Server-Sent Events for a live, typed-out feel.
+      const res = await fetch(`${API}/api/chat/stream`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${state.token}` },
+        body: JSON.stringify({ message: msg, session_id: state.sessionId }),
+      });
+      if (res.status === 401) { logout(); return; }
+      if (!res.ok || !res.body) throw new Error(`stream failed (${res.status})`);
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buf = "";
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, { stream: true });
+        const parts = buf.split("\n\n"); buf = parts.pop();
+        for (const part of parts) {
+          const line = part.replace(/^data: ?/, "").trim();
+          if (!line) continue;
+          const evt = JSON.parse(line);
+          if (evt.delta) { text += evt.delta; bubble.textContent = text; log.scrollTop = log.scrollHeight; }
+          if (evt.done) state.sessionId = evt.session_id;
+        }
+      }
+      bubble.textContent = text.trim() || "(no response)";
+    } catch (e) {
+      // Fallback to the non-streaming endpoint.
+      try {
+        const res = await api("/chat", { method: "POST", body: { message: msg, session_id: state.sessionId } });
+        state.sessionId = res.session_id; bubble.textContent = res.answer;
+      } catch (e2) { bubble.textContent = "⚠️ " + e2.message; }
+    }
   };
   document.getElementById("chat-send").onclick = send;
   input.addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });

@@ -49,11 +49,25 @@ SPA (nginx)  ──/api──►  FastAPI backend  ──►  PostgreSQL
                               └──►  LLM: Ollama (local)  ·or·  OpenAI/OpenRouter
 ```
 
-**Stack:** FastAPI · SQLAlchemy 2 · PostgreSQL · LangChain (ReAct agent) ·
-FAISS + sentence-transformers · JWT/bcrypt · fpdf2 · Tailwind-style SPA · Docker
-Compose · GitHub Actions CI.
+**Stack:** FastAPI · SQLAlchemy 2 · PostgreSQL · Alembic · LangChain (ReAct
+agent) · FAISS + sentence-transformers · JWT/bcrypt · fpdf2 · SSE streaming ·
+Tailwind-style SPA · Docker Compose · GitHub Actions CI.
 
 ---
+
+## 📸 Screenshots
+
+| Sign in | Ask HR (agent chat) |
+| --- | --- |
+| ![Login](docs/screenshots/01-login.png) | ![Chat](docs/screenshots/02-chat.png) |
+
+| Leave self-service | Payslip & deductions |
+| --- | --- |
+| ![Leave](docs/screenshots/03-leave.png) | ![Payslip](docs/screenshots/04-payslip.png) |
+
+| Employee finance | HR analytics dashboard |
+| --- | --- |
+| ![Finance](docs/screenshots/05-finance.png) | ![Dashboard](docs/screenshots/06-dashboard.png) |
 
 ## 🚀 Quick start (Docker)
 
@@ -115,6 +129,20 @@ ruff check .
 The test suite runs on SQLite and **does not require the ML stack** — heavy
 imports are lazy, so CI stays fast (see [`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
+**Run without Docker** (SQLite + SPA from one process, no Postgres needed):
+
+```bash
+cd backend && python run_local.py     # open http://127.0.0.1:8077
+```
+
+**Database migrations** are managed with Alembic:
+
+```bash
+cd backend
+alembic upgrade head                       # apply migrations
+alembic revision --autogenerate -m "msg"   # create a new migration
+```
+
 ---
 
 ## 📚 Project layout
@@ -130,10 +158,11 @@ docker-compose.yml · Makefile · .env.example
 
 ## 🗺️ Roadmap
 
-- Alembic migrations for production schema evolution
-- Server-Sent-Events streaming for token-by-token chat
+- ✅ Alembic migrations for schema evolution
+- ✅ Server-Sent-Events streaming chat
 - Attendance/timesheet ingestion and overtime auto-computation
 - Configurable statutory rate packs for other countries
+- Manager analytics: leave utilization & cost forecasting
 
 ---
 

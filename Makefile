@@ -24,6 +24,12 @@ build:               ## Rebuild images
 seed:                ## Force a re-seed of the database
 	docker compose exec backend python -m app.seed.seed_data --force
 
+migrate:             ## Apply database migrations (Alembic) to the latest revision
+	docker compose exec backend alembic upgrade head
+
+migration:           ## Autogenerate a new migration: make migration m="add table x"
+	cd backend && alembic revision --autogenerate -m "$(m)"
+
 test:                ## Run the backend test suite
 	cd backend && python -m pytest -q
 
